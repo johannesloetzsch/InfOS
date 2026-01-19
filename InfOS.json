@@ -1,0 +1,15 @@
+{
+  "devices": [
+    "/dev/disk/by-id/usb-Intenso_Office_Line_*-0:0"
+  ],
+  "device": "/dev/disk/by-id/usb-Intenso_Office_Line_900052A682086406-0:0",
+  "luksPassphrase": "todo",
+
+  "hostName": "infos",
+  "system": "x86_64-linux",
+
+  "admin": {
+    "userName": "admin",
+    "initialPassword": "todo"
+  }
+}
