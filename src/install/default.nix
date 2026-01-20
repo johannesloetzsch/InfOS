@@ -6,7 +6,7 @@ pkgs.writeShellScriptBin "info-install" ''
   set -e -x
 
   function init {
-    INIT=true  ## test if device is already formated
+    INIT=false  ## test if device is already formated
 
     if $INIT; then
       MODE="destroy,format,mount"
@@ -16,10 +16,8 @@ pkgs.writeShellScriptBin "info-install" ''
 
     ${disko}/bin/disko --mode $MODE --root-mountpoint $MOUNTPOINT disko.nix
 
-    if $INIT; then
-      mkdir $MOUNTPOINT/etc/
-      cp -r . $MOUNTPOINT/etc/nixos  ## TODO support external flake
-    fi
+    [ -d $MOUNTPOINT/etc/ ] || mkdir $MOUNTPOINT/etc/
+    cp -r . $MOUNTPOINT/etc/nixos  ## TODO support external flake
   }
 
   MOUNTPOINT="/mnt"
