@@ -19,7 +19,7 @@ in
               type = "EF00";
               content = {
                 type = "filesystem";
-                format = "vfat";
+                format = "exfat";
                 mountpoint = "/boot";
                 mountOptions = [ "umask=0077" ] ++ [ "nofail" ];
               };
@@ -49,9 +49,9 @@ in
               size = "100%";
               content = {
                 type = "filesystem";
-                format = "ext4";
+                format = "ext2";
                 mountpoint = "/";
-                mountOptions = [ "noatime" "nodiratime" "discard" "barrier=0" ];
+                mountOptions = [ "noatime" "nodiratime" ]; # ++ [ "discard" "barrier=0" ];
               };
             };
           };
