@@ -11,7 +11,8 @@ pkgs.writeShellScriptBin "info-install" ''
   set -e -x
 
   MOUNTPOINT="/mnt"
-  HOSTNAME="$(${jq} -r .hostName InfOS.json)"
+  #HOSTNAME="$(${jq} -r .hostName InfOS.json)"
+  HOSTNAME=libretoy
 
   function echo_color {
     ( set +x

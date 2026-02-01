@@ -16,7 +16,7 @@ let
     };
   };
 
-  images = available_images;
+  images = {};  # available_images;
 in
 {
   boot.loader.grub = {

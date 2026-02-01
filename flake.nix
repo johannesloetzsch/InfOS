@@ -16,9 +16,18 @@
   {
     nixosModules = import ./modules/all.nix;
 
+    nixosConfigurations."libretoy" = nixpkgs.legacyPackages.${InfOS.system}.nixos [
+      disko.nixosModules.disko ./disko.nix
+      ## TODO: a minimal configuration. Quickfix: excluding modules/defaults from modules used for full InfOS
+      ./modules/bootloader
+      ./modules/InfOS/config { inherit InfOS; }
+      ./configuration.nix
+    ];
+
     nixosConfigurations."${InfOS.hostName}" = nixpkgs.legacyPackages.${InfOS.system}.nixos [
       disko.nixosModules.disko ./disko.nix
-      ./modules { inherit InfOS; }
+      ./modules
+      { inherit InfOS; }
       ./configuration.nix
     ];
 
