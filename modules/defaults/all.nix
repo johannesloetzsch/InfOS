@@ -8,4 +8,7 @@
   i18n = ./i18n;
   networking = ./networking;
   nix = ./nix;
+
+  ## Schulstick
+  dev = ./dev;
 }
