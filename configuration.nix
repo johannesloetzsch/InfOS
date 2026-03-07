@@ -17,7 +17,7 @@
 
   environment.systemPackages = with pkgs; [
     vim git
-    btop iotop
+    atop btop iotop htop
     tmux
 
     chromium

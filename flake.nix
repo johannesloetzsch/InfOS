@@ -16,6 +16,8 @@
   {
     nixosModules = import ./modules/all.nix;
 
+
+    ## A stripped down version, that should be further refined
     nixosConfigurations."libretoy" = nixpkgs.legacyPackages.${InfOS.system}.nixos [
       disko.nixosModules.disko ./disko.nix
       ## TODO: a minimal configuration. Quickfix: excluding modules/defaults from modules used for full InfOS
@@ -24,12 +26,21 @@
       ./configuration.nix
     ];
 
+    ## Can be installed using:
+    ##   nix run .#info-install
     nixosConfigurations."${InfOS.hostName}" = nixpkgs.legacyPackages.${InfOS.system}.nixos [
       disko.nixosModules.disko ./disko.nix
-      ./modules
-      { inherit InfOS; }
+      ./modules { inherit InfOS; }
       ./configuration.nix
     ];
+
+    ## To be evaluated by:
+    ##   nix run nixpkgs#nixos-generators -- -f iso --flake .#infos_iso -o result.iso
+    nixosConfigurations."${InfOS.hostName}_iso" = nixpkgs.legacyPackages.${InfOS.system}.nixos [
+      ./modules { inherit InfOS; }
+      ./configuration.nix
+    ];
+
 
     packages.${InfOS.system} = { inherit (pkgs) disko; } //
     {
