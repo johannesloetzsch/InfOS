@@ -11,7 +11,8 @@ pkgs.writeShellScriptBin "info-install" ''
   set -e -x
 
   MOUNTPOINT="/mnt"
-  HOSTNAME="$(${jq} -r .hostName InfOS.json)"
+  #HOSTNAME="$(${jq} -r .hostName InfOS.json)"
+  HOSTNAME="libretoy"
 
   function echo_color {
     ( set +x
@@ -75,12 +76,13 @@ pkgs.writeShellScriptBin "info-install" ''
   echo_color blue "Mount partitions:"
   disko-format-mount
 
-  echo_color blue "Copy flake:"
-  copy-flake
+  #echo_color blue "Copy flake:"
+  #copy-flake
 
   ## Install or update
   echo_color blue "Install:"
-  time ${nixos-install} --no-root-password --flake $MOUNTPOINT/etc/nixos#$HOSTNAME
+  #time ${nixos-install} --no-root-password --flake $MOUNTPOINT/etc/nixos#$HOSTNAME
+  time ${nixos-install} --no-root-password --flake .#$HOSTNAME
 
   umount $MOUNTPOINT/boot $MOUNTPOINT
   luks-close

@@ -20,7 +20,7 @@
     atop btop iotop htop
     tmux
 
-    chromium
+    #chromium
   ];
 
   system.stateVersion = "25.11";

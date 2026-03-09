@@ -3,5 +3,5 @@
 {
   bootloader_common = ./common;
   bootloader_iso = ./multiboot/iso.nix;
-  bootloader_genode = ./multiboot/genode.nix;
+  #bootloader_genode = ./multiboot/genode.nix;
 }

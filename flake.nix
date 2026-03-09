@@ -24,12 +24,13 @@
       ./modules/bootloader
       ./modules/InfOS/config { inherit InfOS; }
       ./configuration.nix
+      #./modules/libretoy/minimal.nix
     ];
 
     ## Can be installed using:
     ##   nix run .#info-install
     nixosConfigurations."${InfOS.hostName}" = nixpkgs.legacyPackages.${InfOS.system}.nixos [
-      disko.nixosModules.disko ./disko.nix
+      disko.nixosModules.disko ./disko_home.nix  ## TODO
       ./modules { inherit InfOS; }
       ./configuration.nix
     ];

@@ -1,8 +1,8 @@
 {
   "devices": [
-    "/dev/disk/by-id/usb-Intenso_Office_Line_*-0:0"
+    "/dev/disk/by-id/usb-Intenso_Office_Line_*"
   ],
-  "device": "/dev/disk/by-id/usb-SanDisk_Cruzer_Blade_4C530000030502209503-0:0",
+  "device": "/dev/disk/by-id/usb-Intenso_Office_Line_900053A146AF8323-0:0",
   "luksPassphrase": "todo",
 
   "hostName": "infos",

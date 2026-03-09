@@ -15,7 +15,7 @@ in
               type = "EF02";  # for grub MBR
             };
             ESP = {  # EFI system partition + ISOs
-              size = "20G";
+              size = "1G";
               type = "EF00";
               content = {
                 type = "filesystem";
@@ -24,33 +24,21 @@ in
                 mountOptions = [ "umask=0077" ] ++ [ "nofail" ];
               };
             };
-            luks = {
-              size = "1G";
-              content = {
-                type = "luks";
-                name = "crypted_vault";
-                settings.allowDiscards = true;
-                #passwordFile = "/tmp/secret.key";
-                content = {
-                  type = "filesystem";
-                  format = "ext4";
-                  #mountpoint = "/mnt/vault";
-                };
-              };
-            };
-            GENODE = {
-              size = "1G";
-              content = {
-                type = "filesystem";
-                format = "ext2";
-              };
-            };
             NIXOS = {
-              size = "100%";
+              size = "10G";
               content = {
                 type = "filesystem";
                 format = "ext4";
                 mountpoint = "/";
+                mountOptions = [ "noatime" "nodiratime" "discard" "barrier=0" ];
+              };
+            };
+            HOME = {
+              size = "100%";
+              content = {
+                type = "filesystem";
+                format = "ext4";
+                mountpoint = "/home";
                 mountOptions = [ "noatime" "nodiratime" "discard" "barrier=0" ];
               };
             };
