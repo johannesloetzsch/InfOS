@@ -1,5 +1,5 @@
 IMG=/home/j03/tmp/infos.img
-ISO=/nix/store/p9pwradl9l3j0wk4n0s9sanh7shpd9fb-nixos-25.11pre-git-x86_64-linux.iso/iso/nixos-25.11pre-git-x86_64-linux.iso
+ISO=/nix/store/9kl8ymmi4iavjm5lsj54gj569djmxmn7-nixos-25.11pre-git-x86_64-linux.iso/iso/nixos-25.11pre-git-x86_64-linux.iso
 USER=j03
 PART=4
 

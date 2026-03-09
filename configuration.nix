@@ -19,8 +19,6 @@
     vim git
     atop btop iotop htop
     tmux
-
-    #chromium
   ];
 
   system.stateVersion = "25.11";

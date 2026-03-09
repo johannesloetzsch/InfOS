@@ -2,6 +2,7 @@
 
 {
   desktop-manager_mate = ./desktop/desktop-manager/mate;
+  desktop_browser = ./desktop/browser;
   hardware_configuration = ./hardware/hardware-configuration.nix;
   hardware_fixes = ./hardware/fixes;
   hardware_usb_services = ./hardware/usb/services.nix;
