@@ -30,11 +30,21 @@
     ## Can be installed using:
     ##   nix run .#info-install
     nixosConfigurations."${InfOS.hostName}" = nixpkgs.legacyPackages.${InfOS.system}.nixos [
-      disko.nixosModules.disko ./disko_home.nix  ## TODO
+      disko.nixosModules.disko ./disko.nix
       ./modules { inherit InfOS; }
       ./configuration.nix
     ];
 
+    ## ISO without /home from stick
+    ## To be evaluated by:
+    ##   nix run nixpkgs#nixos-generators -- -f iso --flake .#infos_iso_home -o result.iso
+    nixosConfigurations."${InfOS.hostName}_iso_home" = nixpkgs.legacyPackages.${InfOS.system}.nixos [
+      disko.nixosModules.disko ./disko_home.nix
+      ./modules { inherit InfOS; }
+      ./configuration.nix
+    ];
+
+    ## ISO without mountpoints from stick
     ## To be evaluated by:
     ##   nix run nixpkgs#nixos-generators -- -f iso --flake .#infos_iso -o result.iso
     nixosConfigurations."${InfOS.hostName}_iso" = nixpkgs.legacyPackages.${InfOS.system}.nixos [

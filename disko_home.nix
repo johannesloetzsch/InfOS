@@ -11,17 +11,28 @@ in
           type = "gpt";
           partitions = {
             BBP = {  # BIOS boot partition
-              size = "1M";
               type = "EF02";  # for grub MBR
+              size = "1M";
             };
-            ESP = {  # EFI system partition + ISOs
-              size = "1G";
+            ESP = {  # EFI system partition
               type = "EF00";
+              size = "1G";
               content = {
                 type = "filesystem";
                 format = "vfat";
                 mountpoint = "/boot";
-                mountOptions = [ "umask=0077" ] ++ [ "nofail" ];
+                mountOptions = [ "nofail" ];
+                #mountOptions = [ "umask=0077" ] ++ [ "nofail" ];
+              };
+            };
+            EXFAT = {  # ISOs, Win-Share
+              size = "1G";
+              content = {
+                type = "filesystem";
+                format = "exfat";
+                mountpoint = "/mnt/exfat";
+                mountOptions = [ "nofail" ];
+                #mountOptions = [ "umask=0077" ] ++ [ "nofail" ];
               };
             };
             HOME = {

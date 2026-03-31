@@ -11,8 +11,7 @@ pkgs.writeShellScriptBin "info-install" ''
   set -e -x
 
   MOUNTPOINT="/mnt"
-  #HOSTNAME="$(${jq} -r .hostName InfOS.json)"
-  HOSTNAME="libretoy"
+  HOSTNAME="$(${jq} -r .hostName InfOS.json)"
 
   function echo_color {
     ( set +x
@@ -76,8 +75,8 @@ pkgs.writeShellScriptBin "info-install" ''
   echo_color blue "Mount partitions:"
   disko-format-mount
 
-  #echo_color blue "Copy flake:"
-  #copy-flake
+  echo_color blue "Copy flake:"
+  copy-flake
 
   ## Install or update
   echo_color blue "Install:"

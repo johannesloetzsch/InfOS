@@ -2,7 +2,7 @@
   "devices": [
     "/dev/disk/by-id/usb-Intenso_Office_Line_*"
   ],
-  "device": "/dev/disk/by-id/usb-Intenso_Office_Line_900053A146AF8323-0:0",
+  "device": "/dev/disk/by-id/usb-Intenso_Office_Line_FC22763120F99-0:0",
   "luksPassphrase": "todo",
 
   "hostName": "infos",
